@@ -11,12 +11,12 @@
     "repositories": {
         "cachet-core": {
             "type": "vcs",
-            "url": "git@github.com:cachethq/core.git"
+            "url": "https://github.com/United-Codes/cachet-core.git"
         }
     },
     "require": {
         "php": "^8.2",
-        "cachethq/core": "dev-main",
+        "cachethq/core": "dev-uc",
         "guzzlehttp/guzzle": "^7.2",
         "laravel/framework": "^11.2",
         "laravel/nightwatch": "^1.0",
@@ -77,6 +77,7 @@
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
+        "platform-check": false,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
