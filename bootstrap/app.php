@@ -10,6 +10,7 @@
  */
 
 use App\Http\Middleware\TrustProxies;
+use Illuminate\Http\Request;
 use App\Providers\AppServiceProvider;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -24,7 +25,16 @@ return Application::configure(basePath: dirname(__DIR__))
         // channels: __DIR__.'/../routes/channels.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware) {
+->withMiddleware(function (Middleware $middleware) {
+
+        $middleware->trustProxies(
+    at: '*',
+    headers: Request::HEADER_X_FORWARDED_FOR |
+             Request::HEADER_X_FORWARDED_HOST |
+             Request::HEADER_X_FORWARDED_PORT |
+             Request::HEADER_X_FORWARDED_PROTO |
+             Request::HEADER_X_FORWARDED_AWS_ELB
+);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(AppServiceProvider::HOME);
         $middleware->append(TrustProxies::class);
